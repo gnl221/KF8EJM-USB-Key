@@ -1,0 +1,39 @@
+{
+    "keyboard_name": "KF8EJM USB Key",
+    "manufacturer": "KF8EJM",
+    "maintainer": "gnl221",
+    "processor": "atmega32u4",
+    "bootloader": "caterina",
+    "usb": {
+        "vid": "0xFEED",
+        "pid": "0xE1A0",
+        "device_version": "0.1.0",
+        "polling_interval": 1
+    },
+    "matrix_pins": {
+        "direct": [["D1", "D0", "D4"]]
+    },
+    "debounce": 3,
+    "build": {
+        "debounce_type": "sym_eager_pk"
+    },
+    "bootmagic": {
+        "enabled": true,
+        "matrix": [0, 2]
+    },
+    "features": {
+        "console": false,
+        "command": false,
+        "mousekey": false,
+        "extrakey": true
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                {"label": "Dit", "matrix": [0, 0], "x": 0, "y": 0},
+                {"label": "Dah", "matrix": [0, 1], "x": 1, "y": 0},
+                {"label": "Aux", "matrix": [0, 2], "x": 2, "y": 0}
+            ]
+        }
+    }
+}

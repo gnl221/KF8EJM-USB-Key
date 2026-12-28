@@ -1,0 +1,14 @@
+{
+    "name": "KF8EJM USB Key",
+    "vendorId": "0xFEED",
+    "productId": "0xE1A0",
+    "matrix": {
+        "rows": 1,
+        "cols": 3
+    },
+    "layouts": {
+        "keymap": [
+            ["0,0", "0,1", "0,2"]
+        ]
+    }
+}
