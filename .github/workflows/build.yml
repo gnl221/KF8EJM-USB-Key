@@ -1,0 +1,41 @@
+name: Build QMK firmware
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Check configuration
+        run: python3 scripts/check_config.py
+      - name: Install AVR build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc binutils-avr avrdude make python3-venv
+      - name: Get pinned QMK release
+        run: |
+          git clone --branch "$(cat QMK_VERSION)" --depth 1 --recurse-submodules --shallow-submodules https://github.com/qmk/qmk_firmware.git "$RUNNER_TEMP/qmk_firmware"
+      - name: Install Python tools and build
+        env:
+          QMK_FIRMWARE_DIR: ${{ runner.temp }}/qmk_firmware
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qmk-venv"
+          source "$RUNNER_TEMP/qmk-venv/bin/activate"
+          python -m pip install --upgrade pip
+          python -m pip install qmk -r "$QMK_FIRMWARE_DIR/requirements.txt"
+          bash scripts/build.sh all
+      - name: Upload firmware files
+        uses: actions/upload-artifact@v4
+        with:
+          name: KF8EJM-USB-Key-firmware
+          path: dist/*.hex
+          if-no-files-found: error
