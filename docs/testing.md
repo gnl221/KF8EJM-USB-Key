@@ -4,8 +4,12 @@
 
 - Static pin map / layout / VIA consistency checks: passed.
 - Bash build script syntax: passed.
-- AVR compilation: not yet verified (QMK checkout and AVR compiler unavailable
-  in the initial authoring environment).
+- AVR compilation: passed for default, VIA and brackets in [GitHub Actions
+  build #1](https://github.com/gnl221/KF8EJM-USB-Key/actions/runs/52306206566)
+  (source commit `9ea5829`).
+- Flash usage: default/brackets 13,216 of 28,672 bytes (46%); VIA
+  16,360 of 28,672 bytes (57%).
+- Firmware HEX artifact: uploaded successfully in the linked run.
 - Physical USB and application tests: not yet run.
 
 A successful GitHub Actions run verifies the three builds, not real switches,

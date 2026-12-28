@@ -5,8 +5,10 @@ third switch. Made for MORSE and POTACAT, with VBand-style Ctrl-key
 mappings by default and an optional bracket-key profile. No host driver or custom PC application is needed for
 ordinary keyboard input.
 
-**Status:** v0.1.0-alpha — initial project. Source configuration checks passed;
-the firmware still needs a successful actual QMK compile and hardware test.
+**Status:** v0.1.0-alpha — [all three firmware profiles compiled successfully
+in GitHub Actions](https://github.com/gnl221/KF8EJM-USB-Key/actions/runs/52306206566).
+Static configuration checks passed. Physical USB, VIA and application testing
+are still pending.
 
 ## Features
 
